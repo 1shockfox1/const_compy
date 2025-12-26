@@ -1,0 +1,70 @@
+﻿@page "/AllConstCompandAllWorker"
+
+@using BlazorBootstrap
+@using Blazzer.DataAccess
+@using Blazzer.DataAccess.Entity
+@using System.ComponentModel.DataAnnotations
+@using System.Drawing
+
+@inject NavigationManager NavigationManager
+<h3>Все компании и их работники</h3>
+
+@if(AllComps.Count ==0)
+{
+    <p><em>Loading ....</em></p>
+}
+else
+{
+    <Grid TItem="Const_Comp"
+          Class="table table-hover table-bordered table-striped"
+          DataProvider="ConstCompDataProvider"
+          AllowPaging="true"
+          AllowFiltering="true"
+          AllowSorting="true"
+          AutoHidePaging="true"
+          PageSize="10"
+          PageSizeSelectorVisible="true"
+          PageSizeSelectorItems="@(new int[] { 5,10,20 })"
+          Responsive="true">
+          <GridColumns>
+                <GridColumn TItem="Const_Comp" HeaderText="Имя компании" PropertyName="Name" SortKeySelector="item => item.NameComp">
+                    @context.NameComp
+                </GridColumn>
+
+                <GridColumn TItem="Const_Comp" HeaderText="Работники Компании (Должность)" PropertyName="Workers">
+                    @foreach(var worker in @context.Workers!)
+                    {
+                        <p>@worker.NameWorker</p>
+                        <p>@worker.Post</p>
+                    }
+            </GridColumn>
+            
+              
+                    
+          </GridColumns>
+    </Grid>
+}
+
+@code {
+    private List<Const_Comp> AllComps = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            string OnInitializedAsync = "query{allConst_CompandAllWorker{nameComp,idComp,workers{nameWorker, post}}}";
+            string qraphQLQueryType = "allConst_CompandAllWorker";
+            var result = await Query.ExceuteQueryReturnListAsyn<Const_Comp>(qraphQLQueryType, OnInitializedAsync);
+            AllComps = result;
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+    }
+
+    private async Task<GridDataProviderResult<Const_Comp>> ConstCompDataProvider(GridDataProviderRequest<Const_Comp> request)
+    {
+        return await Task.FromResult(request.ApplyTo(AllComps));
+    }
+}

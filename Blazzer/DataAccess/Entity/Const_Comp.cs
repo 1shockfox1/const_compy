@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Net.Sockets;
 
-namespace Stot_company.DataAss.Entity
+namespace Blazzer.DataAccess.Entity
 {
     public class Const_Comp
     {
@@ -22,6 +22,10 @@ namespace Stot_company.DataAss.Entity
         public string? Location { get; set; }
 
         public int IdOrder { get; set; }
+
+        public ICollection<Order>? Orders { get; set; }
+
+        public ICollection<Worker>? Workers { get; set; }
 
         public override string ToString()
         {

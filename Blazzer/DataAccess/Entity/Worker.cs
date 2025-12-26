@@ -2,7 +2,7 @@
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Net.Sockets;
 
-namespace Stot_company.DataAss.Entity
+namespace Blazzer.DataAccess.Entity
 {
     public class Worker
     {

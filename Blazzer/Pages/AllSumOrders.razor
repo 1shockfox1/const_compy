@@ -1,0 +1,46 @@
+﻿@page "/AllSumOrder"
+
+@using BlazorBootstrap
+@using Blazzer.DataAccess.Entity
+@using Blazzer.DataAccess
+
+@inject NavigationManager NavigationManager
+<h3>AllSumOrders</h3>
+
+<div class="mb-3">
+    Подсчитать сумму всех заказов.
+</div>
+<button class=" btn btn-primary" @onclick="Load">
+    Показать
+</button>
+@if(SumOrder.Any())
+{
+    <p>Здесь находиться сумма всех заказов в системе: @SumOrder рублей </p>
+    
+}
+else
+{
+    <p> В данный момент заказов нет или их суммы</p>
+}
+
+
+@code {
+    private List<Order> SumOrder = new();
+    private async Task Load()
+    {
+        try
+        {
+            string OnInitializedAsync = "query{allOrderSum}";
+            int OnInitializedAsync1 = int.Parse(OnInitializedAsync);
+            string qraphQLQueryType = "allOrderSum";
+            int qraphQLQueryType1 = int.Parse(qraphQLQueryType);
+            var result = await Query.ExceuteQueryReturnListAsyn<Order>(qraphQLQueryType, OnInitializedAsync);
+            SumOrder = result;
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+    }
+
+}

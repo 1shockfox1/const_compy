@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Stot_company.DataAss.Entity
+namespace Blazzer.DataAccess.Entity
 {
     public class Client
     {

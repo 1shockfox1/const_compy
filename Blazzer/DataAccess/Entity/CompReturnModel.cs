@@ -3,6 +3,6 @@
     public class CompReturnModel
     {
         public int IdComp { get; set; }
-        public string Name { get; set; }
+        public string? Name { get; set; }
     }
 }

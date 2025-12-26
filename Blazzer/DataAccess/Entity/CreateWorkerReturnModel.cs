@@ -2,8 +2,10 @@
 {
     public class CreateWorkerReturnModel
     {
-        public int IdWorker { get; set; }
-        public string? WorkerName { get; set; }
-        public int IdComp { get; set; }
+      
+        public string? NameWorker { get; set; }
+        public string? LastNameWorker { get; set; }
+        public string? Post { get; set; }
+        
     }
 }
